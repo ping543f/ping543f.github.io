@@ -133,50 +133,63 @@
   @media screen{ #report{display:none !important;} }
 
   @media print{
-    @page{ size:A4 portrait; margin:11mm 12mm; }
+    @page{ size:A4 portrait; margin:12mm 14mm; }
     html,body{background:#fff;}
     .no-print, header.app, .wrap > .grid, .wrap > .footer, .wrap > .print-only{ display:none !important; }
     .wrap{max-width:100%;padding:0;margin:0;}
-    #report{display:block !important;color:#1c2430;font-size:9.3px;line-height:1.32;}
+    #report{display:block !important;color:#1c2430;font-size:9.4px;line-height:1.34;}
 
     #report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-    .r-head{display:flex;align-items:center;gap:11px;border-bottom:2.5px solid var(--navy);padding-bottom:8px;margin-bottom:9px;}
-    .r-logo{width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:#fff var(--logo) center/cover no-repeat;border:1px solid #e3e8f0;}
-    .r-head .t1{font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:.2px;line-height:1.15;}
+
+    /* Header */
+    .r-head{display:flex;align-items:center;gap:12px;border-bottom:2.5px solid var(--navy);padding-bottom:9px;margin-bottom:11px;}
+    .r-logo{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:#fff var(--logo) center/cover no-repeat;border:1px solid #e3e8f0;}
+    .r-head .t1{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.2px;line-height:1.2;}
     .r-head .t2{font-size:9.6px;color:var(--muted);margin-top:2px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
-    .r-head .r-right{margin-left:auto;text-align:right;}
-    .r-right .rk{font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
-    .r-right .rv{font-size:22px;font-weight:800;color:var(--navy);line-height:1;}
-    .r-right .rb{display:inline-block;margin-top:3px;padding:1.5px 9px;border-radius:12px;font-weight:800;font-size:9px;border:1.4px solid;}
+    .r-head .r-right{margin-left:auto;text-align:right;min-width:100px;}
+    .r-right .rk{font-size:8.3px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+    .r-right .rv{font-size:24px;font-weight:800;color:var(--navy);line-height:1;margin-top:1px;}
+    .r-right .rb{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:12px;font-weight:800;font-size:9px;border:1.4px solid;}
+    .r-right .rbar{width:100px;height:5px;background:#e6ecf5;border-radius:4px;overflow:hidden;margin:6px 0 0 auto;}
+    .r-right .rbar>i{display:block;height:100%;background:var(--accent);}
 
-    .r-cand{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 16px;background:#f7f9fc;border:1px solid var(--line);
-      border-radius:6px;padding:7px 11px;margin-bottom:9px;}
-    .r-cand div{font-size:9px;}
-    .r-cand span{color:var(--muted);font-weight:600;}
-    .r-cand b{color:var(--ink);font-weight:700;}
+    /* Section eyebrows — give each block a clear, scannable heading */
+    .r-eyebrow{font-size:8.4px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);
+      margin:12px 0 5px;padding-left:8px;border-left:3px solid var(--accent);}
 
+    /* Candidate info */
+    .r-cand{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 14px;background:#f7f9fc;border:1px solid var(--line);
+      border-radius:7px;padding:9px 13px;}
+    .r-cand div{font-size:9.2px;display:flex;flex-direction:column;gap:1px;}
+    .r-cand span{color:var(--muted);font-weight:600;font-size:7.8px;text-transform:uppercase;letter-spacing:.04em;}
+    .r-cand b{color:var(--ink);font-weight:700;font-size:10px;}
+
+    /* Indicator table */
+    .r-tblwrap{border:1px solid var(--line);border-radius:7px;overflow:hidden;}
     table.r-tbl{width:100%;border-collapse:collapse;}
     table.r-tbl th{background:var(--navy);color:#fff;font-size:8.3px;text-transform:uppercase;letter-spacing:.04em;
-      padding:5px 7px;text-align:left;font-weight:700;}
+      padding:6px 8px;text-align:left;font-weight:700;}
     table.r-tbl th.n,table.r-tbl td.n{text-align:right;}
     table.r-tbl th.c,table.r-tbl td.c{text-align:center;}
-    table.r-tbl td{padding:4.5px 7px;border-bottom:1px solid #e6ebf2;vertical-align:top;}
+    table.r-tbl td{padding:5px 8px;border-bottom:1px solid #e6ebf2;vertical-align:top;}
+    table.r-tbl tr:last-of-type td{border-bottom:none;}
     table.r-tbl tr:nth-child(even) td{background:#f8fafc;}
     table.r-tbl .sl-c{font-weight:800;color:var(--navy);}
     table.r-tbl .ind-n{font-weight:700;color:var(--ink);}
-    table.r-tbl .ev{color:var(--muted);font-size:8.4px;}
+    table.r-tbl .ev{color:var(--muted);font-size:8.5px;}
     table.r-tbl td.pts{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
-    table.r-tbl tr.r-total td{background:var(--blue-soft) !important;color:var(--navy);font-weight:800;font-size:10px;border-top:2px solid var(--navy);border-bottom:none;padding:6px 7px;}
+    table.r-tbl tr.r-total td{background:var(--blue-soft) !important;color:var(--navy);font-weight:800;font-size:10.2px;border-top:2px solid var(--navy);border-bottom:none;padding:7px 8px;}
 
-    .r-pub{margin-top:8px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:8.5px;background:#fbfcfe;}
-    .r-pub b{color:var(--navy);}
-    .r-pub .chips{margin-top:3px;color:var(--ink);}
+    /* Publication detail */
+    .r-pub{border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:8.6px;background:#fbfcfe;}
+    .r-pub .chips{color:var(--ink);line-height:1.6;}
 
-    .r-foot{margin-top:9px;display:flex;justify-content:space-between;font-size:7.8px;color:var(--muted);
-      border-top:1px solid var(--line);padding-top:5px;}
-    .r-sign{margin-top:16px;display:flex;justify-content:space-between;gap:40px;}
+    /* Footer & signatures */
+    .r-foot{margin-top:11px;display:flex;justify-content:space-between;font-size:7.8px;color:var(--muted);
+      border-top:1px solid var(--line);padding-top:6px;}
+    .r-sign{margin-top:20px;display:flex;justify-content:space-between;gap:40px;}
     .r-sign div{flex:1;text-align:center;font-size:8.4px;color:var(--muted);}
-    .r-sign .line{border-top:1px solid #9aa7b8;margin-bottom:3px;padding-top:14px;}
+    .r-sign .line{border-top:1px solid #9aa7b8;margin-bottom:3px;padding-top:16px;}
   }
 </style>
 </head>
@@ -194,7 +207,7 @@
       <button class="btn btn-ghost" onclick="saveData()">Save data</button>
       <button class="btn btn-ghost" onclick="document.getElementById('loadFile').click()">Load data</button>
       <input type="file" id="loadFile" accept="application/json" style="display:none" onchange="loadData(event)">
-      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn btn-primary" onclick="printReport()">Print / Save PDF</button>
     </div>
   </div>
 </header>
@@ -210,6 +223,7 @@
           <div class="fields">
             <label class="f">Candidate Name<input type="text" id="c_name" placeholder="Full name" oninput="calc()"></label>
             <label class="f">Current Rank / Designation<input type="text" id="c_rank" placeholder="e.g. Associate Professor, CSE" oninput="calc()"></label>
+            <label class="f">Position Applied For<input type="text" id="c_position" placeholder="e.g. Professor, CSE" oninput="calc()"></label>
             <label class="f">Department / Faculty<input type="text" id="c_dept" placeholder="e.g. Computer Science" oninput="calc()"></label>
             <label class="f">Candidate Type
               <select id="c_type" onchange="calc()">
@@ -363,18 +377,23 @@
         <div class="rk">Overall KPI</div>
         <div class="rv" id="r_pct">0.0%</div>
         <div class="rb" id="r_band">&mdash;</div>
+        <div class="rbar"><i id="r_bar" style="width:0%"></i></div>
       </div>
     </div>
 
+    <div class="r-eyebrow" style="margin-top:0">Candidate Information</div>
     <div class="r-cand">
-      <div><span>Candidate: </span><b id="r_name">&mdash;</b></div>
-      <div><span>Rank/Designation: </span><b id="r_rank">&mdash;</b></div>
-      <div><span>Department: </span><b id="r_dept">&mdash;</b></div>
-      <div><span>Candidate Type: </span><b id="r_type">&mdash;</b></div>
-      <div><span>Evaluation Date: </span><b id="r_date">&mdash;</b></div>
-      <div><span>Evaluated By: </span><b id="r_by">&mdash;</b></div>
+      <div><span>Candidate</span><b id="r_name">&mdash;</b></div>
+      <div><span>Current Rank / Designation</span><b id="r_rank">&mdash;</b></div>
+      <div><span>Position Applied For</span><b id="r_position">&mdash;</b></div>
+      <div><span>Department / Faculty</span><b id="r_dept">&mdash;</b></div>
+      <div><span>Candidate Type</span><b id="r_type">&mdash;</b></div>
+      <div><span>Evaluation Date</span><b id="r_date">&mdash;</b></div>
+      <div style="grid-column:1/-1"><span>Evaluated By</span><b id="r_by">&mdash;</b></div>
     </div>
 
+    <div class="r-eyebrow">Performance Indicator Breakdown</div>
+    <div class="r-tblwrap">
     <table class="r-tbl">
       <thead>
         <tr><th class="c" style="width:6%">SL</th><th style="width:34%">Performance Indicator</th><th style="width:40%">Input / Evidence</th><th class="n" style="width:10%">Points</th><th class="n" style="width:10%">Max</th></tr>
@@ -384,9 +403,10 @@
         <tr class="r-total"><td></td><td>TOTAL</td><td class="ev" id="r_tot_note"></td><td class="n" id="r_earned">0.00</td><td class="n">20.00</td></tr>
       </tfoot>
     </table>
+    </div>
 
+    <div class="r-eyebrow">Publication Score Detail</div>
     <div class="r-pub">
-      <b>Publication score detail:</b>
       <div class="chips" id="r_pub"></div>
     </div>
 
@@ -397,7 +417,7 @@
     </div>
 
     <div class="r-foot">
-      <span>Generated <span id="r_gen"></span> &middot; calculations</span>
+      <span>Generated <span id="r_gen"></span> for <b id="r_gen_name">&mdash;</b></span>
       <span>Bands: &ge;80% Outstanding &middot; &ge;65% Very Good &middot; &ge;50% Good &middot; &ge;35% Satisfactory</span>
     </div>
   </div>
@@ -507,10 +527,13 @@ function calc(){
   document.getElementById('r_pct').textContent = (pct*100).toFixed(1)+'%';
   const rb = document.getElementById('r_band');
   rb.textContent = band[0]; rb.style.color = band[1]; rb.style.borderColor = band[1];
+  document.getElementById('r_bar').style.width = Math.min(100,pct*100)+'%';
   document.getElementById('r_earned').textContent = fmt2(earned);
   document.getElementById('r_tot_note').textContent = 'Overall KPI = Points Earned / 20';
   document.getElementById('r_name').textContent = val('c_name')||'—';
+  document.getElementById('r_gen_name').textContent = val('c_name')||'—';
   document.getElementById('r_rank').textContent = val('c_rank')||'—';
+  document.getElementById('r_position').textContent = val('c_position')||'—';
   document.getElementById('r_dept').textContent = val('c_dept')||'—';
   document.getElementById('r_type').textContent = type;
   document.getElementById('r_date').textContent = fmtDate(val('c_date'));
@@ -526,12 +549,21 @@ function fmtDate(v){ if(!v)return '—'; const d=new Date(v+'T00:00:00'); if(isN
   return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
 
 // ---- Save / Load ----
-const FIELDS = ['c_name','c_rank','c_dept','c_type','c_date','c_by','i1_years','i2_years','i3_tpe','i3_srb','i4_intl','i4_natl','i4_ped','i4_special','i5_intl','i5_natl','pb_q1','pb_q2','pb_q3','pb_q4','pb_conf','pb_pat','pb_book','pb_award','pb_cit','i7_marks','i8_rank'];
+const FIELDS = ['c_name','c_rank','c_position','c_dept','c_type','c_date','c_by','i1_years','i2_years','i3_tpe','i3_srb','i4_intl','i4_natl','i4_ped','i4_special','i5_intl','i5_natl','pb_q1','pb_q2','pb_q3','pb_q4','pb_conf','pb_pat','pb_book','pb_award','pb_cit','i7_marks','i8_rank'];
+// Shared filename base so the JSON export and the PDF (via document.title) match: "<applicant>-kpi".
+function fileBase(){ return (document.getElementById('c_name').value||'faculty').trim().replace(/[^a-z0-9]+/gi,'_')+'-kpi'; }
 function saveData(){
   const data={}; FIELDS.forEach(f=>data[f]=document.getElementById(f).value);
-  const name = (document.getElementById('c_name').value||'faculty').replace(/[^a-z0-9]+/gi,'_');
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KPI_'+name+'.json';a.click();URL.revokeObjectURL(a.href);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileBase()+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+// document.title becomes the browser's suggested filename in the "Save as PDF" print dialog.
+function printReport(){
+  document.getElementById('r_gen').textContent = new Date().toLocaleString('en-GB');
+  const prevTitle = document.title;
+  document.title = fileBase();
+  window.print();
+  document.title = prevTitle;
 }
 function loadData(e){
   const file=e.target.files[0]; if(!file)return;
@@ -541,7 +573,7 @@ function loadData(e){
 }
 function resetAll(){
   if(!confirm('Clear all entered data?'))return;
-  FIELDS.forEach(f=>{const el=document.getElementById(f);if(el.tagName==='SELECT')el.selectedIndex = (f==='i8_rank')?1:0; else el.value = (['c_name','c_rank','c_dept','c_by','c_date'].includes(f))?'':'0';});
+  FIELDS.forEach(f=>{const el=document.getElementById(f);if(el.tagName==='SELECT')el.selectedIndex = (f==='i8_rank')?1:0; else el.value = (['c_name','c_rank','c_position','c_dept','c_by','c_date'].includes(f))?'':'0';});
   calc();
 }
 // Robust event binding: in addition to the inline oninput/onchange handlers, bind every
