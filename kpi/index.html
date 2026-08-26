@@ -137,7 +137,7 @@
     html,body{background:#fff;}
     .no-print, header.app, .wrap > .grid, .wrap > .footer, .wrap > .print-only{ display:none !important; }
     .wrap{max-width:100%;padding:0;margin:0;}
-    #report{display:block !important;color:#1c2430;font-size:9.4px;line-height:1.34;}
+    #report{display:block !important;color:#000;font-size:9.4px;line-height:1.34;}
 
     #report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 
@@ -145,9 +145,9 @@
     .r-head{display:flex;align-items:center;gap:12px;border-bottom:2.5px solid var(--navy);padding-bottom:9px;margin-bottom:11px;}
     .r-logo{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:#fff var(--logo) center/cover no-repeat;border:1px solid #e3e8f0;}
     .r-head .t1{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.2px;line-height:1.2;}
-    .r-head .t2{font-size:9.6px;color:var(--muted);margin-top:2px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
+    .r-head .t2{font-size:9.6px;color:#000;margin-top:2px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
     .r-head .r-right{margin-left:auto;text-align:right;min-width:100px;}
-    .r-right .rk{font-size:8.3px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+    .r-right .rk{font-size:8.3px;color:#000;text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
     .r-right .rv{font-size:24px;font-weight:800;color:var(--navy);line-height:1;margin-top:1px;}
     .r-right .rb{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:12px;font-weight:800;font-size:9px;border:1.4px solid;}
     .r-right .rbar{width:100px;height:5px;background:#e6ecf5;border-radius:4px;overflow:hidden;margin:6px 0 0 auto;}
@@ -161,8 +161,10 @@
     .r-cand{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 14px;background:#f7f9fc;border:1px solid var(--line);
       border-radius:7px;padding:9px 13px;}
     .r-cand div{font-size:9.2px;display:flex;flex-direction:column;gap:1px;}
-    .r-cand span{color:var(--muted);font-weight:600;font-size:7.8px;text-transform:uppercase;letter-spacing:.04em;}
-    .r-cand b{color:var(--ink);font-weight:700;font-size:10px;}
+    .r-cand span{color:#000;font-weight:600;font-size:7.8px;text-transform:uppercase;letter-spacing:.04em;}
+    .r-cand b{color:#000;font-weight:700;font-size:10px;}
+    /* Position Applied For is the field being evaluated against — call it out */
+    .r-cand .r-highlight{background:#fdf1da;border:1.4px solid var(--accent);border-radius:6px;padding:5px 6px;margin:-5px -6px;}
 
     /* Indicator table */
     .r-tblwrap{border:1px solid var(--line);border-radius:7px;overflow:hidden;}
@@ -176,7 +178,7 @@
     table.r-tbl tr:nth-child(even) td{background:#f8fafc;}
     table.r-tbl .sl-c{font-weight:800;color:var(--navy);}
     table.r-tbl .ind-n{font-weight:700;color:var(--ink);}
-    table.r-tbl .ev{color:var(--muted);font-size:8.5px;}
+    table.r-tbl .ev{color:#000;font-size:8.5px;}
     table.r-tbl td.pts{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
     table.r-tbl tr.r-total td{background:var(--blue-soft) !important;color:var(--navy);font-weight:800;font-size:10.2px;border-top:2px solid var(--navy);border-bottom:none;padding:7px 8px;}
 
@@ -185,10 +187,10 @@
     .r-pub .chips{color:var(--ink);line-height:1.6;}
 
     /* Footer & signatures */
-    .r-foot{margin-top:11px;display:flex;justify-content:space-between;font-size:7.8px;color:var(--muted);
+    .r-foot{margin-top:11px;display:flex;justify-content:space-between;font-size:7.8px;color:#000;
       border-top:1px solid var(--line);padding-top:6px;}
     .r-sign{margin-top:20px;display:flex;justify-content:space-between;gap:40px;}
-    .r-sign div{flex:1;text-align:center;font-size:8.4px;color:var(--muted);}
+    .r-sign div{flex:1;text-align:center;font-size:8.4px;color:#000;}
     .r-sign .line{border-top:1px solid #9aa7b8;margin-bottom:3px;padding-top:16px;}
   }
 </style>
@@ -385,7 +387,7 @@
     <div class="r-cand">
       <div><span>Candidate</span><b id="r_name">&mdash;</b></div>
       <div><span>Current Rank / Designation</span><b id="r_rank">&mdash;</b></div>
-      <div><span>Position Applied For</span><b id="r_position">&mdash;</b></div>
+      <div class="r-highlight"><span>Position Applied For</span><b id="r_position">&mdash;</b></div>
       <div><span>Department / Faculty</span><b id="r_dept">&mdash;</b></div>
       <div><span>Candidate Type</span><b id="r_type">&mdash;</b></div>
       <div><span>Evaluation Date</span><b id="r_date">&mdash;</b></div>
