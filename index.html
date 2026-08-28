@@ -481,7 +481,29 @@
         .sidebar {
             position: sticky;
             top: 100px;
-            height: fit-content;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: var(--primary-color);
         }
         
         .sidebar-section {
@@ -769,6 +791,8 @@
             
             .sidebar {
                 position: static;
+                max-height: none;
+                overflow-y: visible;
             }
         }
         
