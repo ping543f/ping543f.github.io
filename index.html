@@ -50,6 +50,9 @@
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
             --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            --scopus-color: #c2410c;
+            --wos-color: #6d28d9;
+            --chapter-color: #047857;
             --border-radius: 12px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -62,6 +65,9 @@
             --bg-secondary: #1e293b;
             --bg-tertiary: #334155;
             --border-color: #475569;
+            --scopus-color: #fb923c;
+            --wos-color: #c4b5fd;
+            --chapter-color: #6ee7b7;
         }
         
         * {
@@ -459,6 +465,36 @@
         
         .doi-badge {
             background: var(--accent-color);
+        }
+
+        .publication-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .publication-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.7rem;
+            border: 1px solid currentColor;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tag-scopus {
+            color: var(--scopus-color);
+        }
+
+        .tag-wos {
+            color: var(--wos-color);
+        }
+
+        .tag-chapter {
+            color: var(--chapter-color);
         }
         
         .scimago-badge {
@@ -972,6 +1008,9 @@
                             <a class="nav-link" href="#conferences">Conferences</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="#preprints">Preprints</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="#books">Books</a>
                         </li>
                         <li class="nav-item">
@@ -1070,11 +1109,79 @@
                         Journal Publications
                     </h2>
                     <div class="publication-card">
+                        <h3 class="publication-title">DORI: A Distributed Observation and Reconciliation Interface for Multi-Source Blockchain Event Synchronization in Cloud-Native Systems</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Md Ariful Islam, Sampad Sikder, Dipanjal Maitra, Md Antonin Islam, Ashabul Yamin Raad, Md Saef Ullah Miah, and Md Muhidul Islam Khan</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                              Future Internet, Volume 18, Issue 12, December 2026, 689. MDPI.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.3390/fi18120689" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://www.mdpi.com/1999-5903/18/12/689" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Cloud-native services act on blockchain events observed through heterogeneous providers, but observations may be delayed, duplicated, inconsistent, or invalidated by chain reorganizations, compromising dependable downstream processing. We present DORI, a Distributed Observation and Reconciliation Interface: a provider-independent protocol for observing, reconciling, admitting, revising, and tracing blockchain events. DORI specifies a deterministic EventKey for each occurrence, multi-source evidence reconciliation, and admission after contract validation, canonicality verification, and chain-specific finality. It further specifies versioned FINAL and COMP revisions, a durable outbox, and per-revision deduplication. A laboratory prototype using Ethereum Sepolia, Alchemy, The Graph, and RabbitMQ realizes a subset of the specification: event identity, quorum reconciliation, and conflict detection; the outbox, deduplication store, consumer idempotency, and FINAL/COMP revisions are not implemented. In five replays of 1800 transactions, every transaction was confirmed and recorded by both consumers; end-to-end latency (median 516 s) was dominated by batch jobs, and the observability pipeline consumed most container CPU. In 40 paired fault-injection runs (2693 logs), no event was missed; after a WebSocket gap, adding a subgraph source reduced median recovery from 46.1 s to 4.5 s, and with 5% corrupted notifications a two-source quorum admitted none, whereas single-source admission accepted 128.7 per run. Reorganizations were not exercised.</p>
+                        </details>
+                        <div class="scimago-badge">
+                            <a href="https://www.scimagojr.com/journalsearch.php?q=21100409311&tip=sid&exact=no" title="SCImago Journal & Country Rank" target="_blank">
+                                <img src="https://www.scimagojr.com/journal_img.php?id=21100409311" alt="SCImago Journal & Country Rank" />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">Vision-based touchless gesture recognition for clinical HCI: deployment challenges, trade-offs, and future directions</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Md. Bakhtiar Azim Niloy, Fakrul Islam, Talukder Hasnat Zadid, Md. Tarek Zihad, Md. Rokibul Islam Likhon, Tapu Biswas, Sarzila Sahrin Jisha, Md. Saef Ullah Miah, Carmen Z. Lamagna, and Tze Hui Liew</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                              Artificial Intelligence Review, Springer. Published: 28 October 2026.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/s10462-026-11739-8" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://link.springer.com/article/10.1007/s10462-026-11739-8" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Touchless gesture recognition by vision represents a promising sterile and non-contact human-computer interface (HCI) for clinical settings, where sterility and continuous workflow are paramount, yet its practical deployment remains substantially unrealised. This systematic review evaluates the deployment of RGB, RGB-D, and skeletal-vision systems across operating rooms, intensive care units, and rehabilitation settings. Following PRISMA guidelines, literature published between 2018 and 2026 was analysed, with emphasis on clinically deployed and near-clinical systems rather than purely algorithmic benchmarks. Recent deep learning methods, such as convolutional neural networks (CNNs), long short-term memory (LSTM) networks, transformers, and multimodal fusion models, have been shown to achieve laboratory accuracy of more than 95%. However, real-world performance degrades by 1&ndash;23 percentage points due to occlusion, high-intensity surgical lighting (500&ndash;2000 lux), background complexity, and hardware limitations. This review compares and contrasts the clinical scenarios and identifies the major accuracy-latency trade-offs and failure modes of operation. It suggests the use of a three-tier deployment model where lightweight techniques are considered for safety-critical commands only after task-specific validation, hybrid CNN-LSTM models are used in regular interactions, and computationally costly models are used in offline or experimental applications. The main issues are the bias of the dataset, ambiguity of the gestures, and the lack of interoperability with proprietary electronic health record systems. Future research directions are domain adaptation, federated learning, and edge-optimised multimodal systems.</p>
+                        </details>
+                        <div class="scimago-badge">
+                            <a href="https://www.scimagojr.com/journalsearch.php?q=24141&tip=sid&exact=no" title="SCImago Journal & Country Rank" target="_blank">
+                                <img src="https://www.scimagojr.com/journal_img.php?id=24141" alt="SCImago Journal & Country Rank" />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
                         <h3 class="publication-title">BRNLTK: A Python Toolkit for Processing Bangla Regional Dialects</h3>
                         <div class="publication-authors"><i class="fas fa-user-edit"></i> Mohammad Shakir, Sunipun Seemanta, Shovan Roy, and Md. Saef Ullah Miah</div>
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                               SoftwareX, Volume 35, September 2026, 102984
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.softx.2026.102984" target="_blank" class="publication-link doi-badge">
@@ -1104,6 +1211,10 @@
                             <i class="fas fa-calendar-alt"></i>
                               Data in Brief, August 2026, 113210
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.dib.2026.113210" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1131,6 +1242,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                               SN Computer Science, Volume 7, article number 590 (2026), 18 June 2026
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/s42979-026-05182-3" target="_blank" class="publication-link doi-badge">
@@ -1160,6 +1274,10 @@
                             <i class="fas fa-calendar-alt"></i>
                               Frontiers in Artificial Intelligence, Volume 9 - 2026, 15 April 2026
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.3389/frai.2026.1751148" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1186,6 +1304,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                               Array, Volume 30, July 2026, 100773
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.array.2026.100773" target="_blank" class="publication-link doi-badge">
@@ -1214,6 +1336,10 @@
                             <i class="fas fa-calendar-alt"></i>
                               Scientific Reports, Published: 24 January 2026
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1038/s41598-025-33178-1" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1240,6 +1366,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                              Discover Artificial Intelligence, Published: 21 January 2026
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/s44163-025-00708-9" target="_blank" class="publication-link doi-badge">
@@ -1268,6 +1397,10 @@
                             <i class="fas fa-calendar-alt"></i>
                              PLoS One 21(1): e0341168, January 23, 2026
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1371/journal.pone.0341168" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1294,6 +1427,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Data in Brief, Volume 65, April 2026, 112457
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.dib.2026.112457" target="_blank" class="publication-link doi-badge">
@@ -1322,6 +1459,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Data in Brief, Volume 63, December 2025, 112082
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.dib.2025.112082" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1348,6 +1489,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Cogent Engineering, Date of Publication: 26 April 2025. Electronic ISSN: 23311916, Volume 12, 2025 - Issue 1
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1080/23311916.2025.2490528" target="_blank" class="publication-link doi-badge">
@@ -1377,6 +1522,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             PeerJ Computer Science, Date of Publication: 23 April 2025. Electronic ISSN: 23765992
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.7717/peerj-cs.2819" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1404,6 +1553,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             IEEE Access, Date of Publication: 17 March 2025. Electronic ISSN: 2169-3536
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ACCESS.2025.3552352" target="_blank" class="publication-link doi-badge">
@@ -1433,6 +1586,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Data in Brief, Available online 21 September 2024, 110970
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.dib.2024.110970" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1460,6 +1617,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Healthcare Analytics, Available online 14 September 2024, 100362
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.health.2024.100362" target="_blank" class="publication-link doi-badge">
@@ -1489,6 +1649,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Biomedical Signal Processing and Control, Volume 99, January 2025, 106902
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.bspc.2024.106902" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1516,6 +1680,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             AIUB Journal of Science and Engineering (AJSE), vol. 23, no. 2, pp. 84 - 91, Aug. 2024. ISSN: 1608 – 3679 (print) 2520 – 4890 (Online)
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.53799/ajse.v23i2.635" target="_blank" class="publication-link doi-badge">
@@ -1545,6 +1712,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Scientific Reports, volume 14, Article number: 9603 (2024)
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1038/s41598-024-60210-7" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1572,6 +1743,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Sustainable Computing: Informatics and Systems, 30 November 2023, 100942
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.suscom.2023.100942" target="_blank" class="publication-link doi-badge">
@@ -1601,6 +1776,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             Journal of Advanced Research in Applied Sciences and Engineering Technology, 34(1), 38–50
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.37934/araset.34.1.3850" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1628,6 +1806,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Heliyon, Volume 9, Issue 9, September 2023, e20003
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.heliyon.2023.e20003" target="_blank" class="publication-link doi-badge">
@@ -1657,6 +1839,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             AIUB Journal of Science and Engineering (AJSE), vol. 22, no. 3, pp. 287 - 294, Dec. 2023., ISSN: 1608-3679 (print) 2520–4890 (Online)
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.53799/ajse.v22i3.921" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1684,6 +1869,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             AIUB Journal of Science and Engineering (AJSE), Vol 22 No 2 (2020), pp.200-213, ISSN: 1608-3679 (print) 2520–4890 (Online)
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.53799/ajse.v22i2.862" target="_blank" class="publication-link doi-badge">
@@ -1713,6 +1901,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             Journal of Advanced Research in Applied Sciences and Engineering Technology, 31(1), 226–236
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.37934/araset.31.1.226236" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1740,6 +1931,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             IEEE Access, Volume 11, 2023
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ACCESS.2023.3279724" target="_blank" class="publication-link doi-badge">
@@ -1769,6 +1964,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Electronics 2023, 12(1), 235
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.3390/electronics12010235" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1796,6 +1995,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             MethodsX, Volume 10, 2023, 101936
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.mex.2022.101936" target="_blank" class="publication-link doi-badge">
@@ -1825,6 +2028,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             MDPI Applied Sciences 2022, 12(18), 9331
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.3390/app12189331" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1852,6 +2059,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             PeerJ Computer Science 8:e1024
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.7717/peerj-cs.1024" target="_blank" class="publication-link doi-badge">
@@ -1881,6 +2092,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             IAES International Journal of Artificial Intelligence (IJ-AI), Vol 11, No 3
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.11591/ijai.v11.i3.pp1143-1152" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1908,6 +2122,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             PeerJ Computer Science 8:e898
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.7717/peerj-cs.898" target="_blank" class="publication-link doi-badge">
@@ -1937,6 +2155,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Complexity, Volume 2022, Article ID 8306473, 10 pages, 2022
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1155/2022/8306473" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -1964,6 +2186,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             MDPI Applied Sciences 2022, 12(3), 1352
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.3390/app12031352" target="_blank" class="publication-link doi-badge">
@@ -1993,6 +2219,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             IEEE Access, 2021
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ACCESS.2021.3131470" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2021,6 +2251,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Complexity, Volume 2021, Article ID 8192320, 12 pages, 2021
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1155/2021/8192320" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2048,6 +2282,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             AIUB Journal of Science and Engineering (AJSE), Vol 19 No 1 (2020), pp.33-40, ISSN: 1608-3679 (print) 2520–4890 (Online)
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.53799/ajse.v19i1.55" target="_blank" class="publication-link doi-badge">
@@ -2171,11 +2408,110 @@
                     </h2>
 
                     <div class="publication-card">
+                        <h3 class="publication-title">NeuroSoma: A Brain-Inspired XAI Paradigm for Interpretable Classification and Regression Analysis Beyond SHAP and LIME</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Shahriar Siddique Ayon, Md Saef Ullah Miah, M. Mostafizur Rahman, and Mufti Mahmud</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               Neural Information Processing. ICONIP 2026, 23-27 November 2026, Melbourne, Australia. Communications in Computer and Information Science. Springer, Singapore. First Online: 24 November 2026. Page 398-412. Print ISBN: 978-981-92-8136-7, Online ISBN: 978-981-92-8137-4.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/978-981-92-8137-4_28" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://link.springer.com/chapter/10.1007/978-981-92-8137-4_28" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">Generative AI for Inclusive Higher Education: Evaluating an Inclusive Education Toolkit For improving Participation in Bangladeshi HE And TVET</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> David J. Brown, Mufti Mahmud, Nicholas Shopland, Andrew Burton, Muhammad Arifur Rahman, M. Mostafizur Rahman, M. Shamim Kaiser, Md. Saiful Islam, Md. Saef Ullah Miah, and Akarsh K. Nair</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               Applied Intelligence and Informatics (AII 2025), 28-30 October 2025, Washington, D.C., USA. Communications in Computer and Information Science (CCIS), Springer, Cham. First Online: 24 October 2026. pp 105&ndash;117. Print ISBN: 978-3-032-42347-4, Online ISBN: 978-3-032-42348-1.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/978-3-032-42348-1_8" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://link.springer.com/chapter/10.1007/978-3-032-42348-1_8" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">Patient-Guided Attention Gate for False-Negative-Aware Melanoma Detection Using Hybrid CNN-ViT Architecture on ISIC 2024 SLICE-3D</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Md. Kamrul Islam, Md. Naimul Islam, Mizanur Rahman, Sanjida Afrin, Hasan Sarwar, and Md. Saef Ullah Miah</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               Applied Intelligence and Informatics (AII 2025), 28-30 October 2025, Washington, D.C., USA. Communications in Computer and Information Science (CCIS), Springer, Cham. First Online: 24 October 2026. pp 243&ndash;260. Print ISBN: 978-3-032-42347-4, Online ISBN: 978-3-032-42348-1.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/978-3-032-42348-1_17" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://link.springer.com/chapter/10.1007/978-3-032-42348-1_17" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Automated melanoma detection in total body photography (TBP) datasets presents a dual challenge: extreme class imbalance (0.1% malignant prevalence) and the inherent difficulty of distinguishing malignant from benign lesions without patient-population context. We propose a hybrid EfficientNet-B4 and Vision Transformer (ViT-B/16) architecture with a novel Patient-Guided Attention Gate (PGAG) that dynamically conditions convolutional local-texture features and transformer global-structure features using a computational operationalisation of the clinical ugly duckling sign. A 7-dimensional patient-context deviation vector, computed via leave-one-out intra-patient ViT embedding statistics to prevent self-inclusion leakage, conditions the gate, enabling each lesion to be evaluated relative to its patient&rsquo;s own lesion population. Combined with an asymmetric false-negative-aware focal loss (&gamma;<sup>+</sup> = 4.0, &gamma;<sup>&minus;</sup> = 1.0), the proposed model achieves a partial AUC (pAUC, FPR &le; 0.20) of 0.1892 on the ISIC 2024 SLICE-3D validation set, exceeding the competition winner (EVA02+GBDT, pAUC = 0.1755) by 7.8%, with ROC-AUC of 0.9493 and PR-AUC of 0.0954. Gate analysis reveals a significant positive correlation between the ugly duckling score and ViT-branch gate weight (r = 0.6424, p &lt; 10<sup>&minus;10</sup>), though the gate&rsquo;s absolute reliance on ViT features remains small (&lt; 0.03) for both classes, with CNN features dominating fusion overall. Ablation demonstrates a 9.1%-point false-negative-rate reduction over the CNN-only baseline. McNemar&rsquo;s test confirms significantly higher accuracy than baseline architectures across the full validation set (&chi;<sup>2</sup> = 953.30, p = 2.54 &times; 10<sup>&minus;209</sup> vs. A1; &chi;<sup>2</sup> = 2175.07, p &asymp; 0 vs. A3), though this difference is not significant when restricted to the 77 malignant validation lesions alone (p &gt; 0.05); a Wilcoxon signed-rank test confirms significantly higher malignant scores overall (W = 40,015,302, p &asymp; 0).</p>
+                        </details>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">An Explainable Ensemble Deep Learning Model for Multiclass Skin Disease Classification Using Dermoscopic Images</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Ekramul Hasib, Touhidul Islam Masfi, S. M. Abdullah Shafi, Abhijit Bhowmik, Md. Saef Ullah Miah, and S. A. M. Manzur H. Khan</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               Applied Intelligence and Informatics (AII 2025), 28-30 October 2025, Washington, D.C., USA. Communications in Computer and Information Science (CCIS), Springer, Cham. First Online: 24 October 2026. pp 306&ndash;323. Print ISBN: 978-3-032-42347-4, Online ISBN: 978-3-032-42348-1.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/978-3-032-42348-1_21" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://link.springer.com/chapter/10.1007/978-3-032-42348-1_21" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
                         <h3 class="publication-title">DeepLGB: A Hybrid Deep Learning and LightGBM Stacking Ensemble for Accurate HIV/AIDS Prediction</h3>
                         <div class="publication-authors"><i class="fas fa-user-edit"></i> Mahmudul Haque Shakir, Riya Das, Md. Saef Ullah Miah, and Junaida Sulaiman</div>
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                                2026 IEEE 1st International Conference on Artificial Intelligence Implementation &amp; Applications (ICAIIA),  01-04 September 2026, Putrajaya, Malaysia. IEEE. Date Added to IEEE Xplore: 21 September 2026. Electronic ISBN: 979-8-3195-1902-3, Print on Demand(PoD) ISBN: 979-8-3195-1903-0.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICAIIA70172.2026.11691926" target="_blank" class="publication-link doi-badge">
@@ -2200,6 +2536,9 @@
                             <i class="fas fa-calendar-alt"></i>
                                International Conference on Intelligent Data Analysis and Applications (IDAA 2025),  12-13 December 2025, Dhaka, Bangladesh. Atlantis Press, Springer Nature. First Online: 8 June 2026. ISBN: 978-94-6239-664-7, ISSN: 1951-6851.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.2991/978-94-6239-664-7_20" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2222,6 +2561,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                                2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN),  16-18 April 2026, Chittagong, Bangladesh. IEEE. First Online: 11 June 2026. Electronic ISBN: 979-8-3315-4990-9, Print ISBN (On Demand): 979-8-3315-4991-6.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/QPAIN69676.2026.11545991" target="_blank" class="publication-link doi-badge">
@@ -2246,6 +2588,9 @@
                             <i class="fas fa-calendar-alt"></i>
                                2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN),  16-18 April 2026, Chittagong, Bangladesh. IEEE. First Online: 11 June 2026. Electronic ISBN: 979-8-3315-4990-9, Print ISBN (On Demand): 979-8-3315-4991-6.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/QPAIN69676.2026.11545692" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2269,6 +2614,9 @@
                             <i class="fas fa-calendar-alt"></i>
                                2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN),  16-18 April 2026, Chittagong, Bangladesh. IEEE. First Online: 11 June 2026. Electronic ISBN: 979-8-3315-4990-9, Print ISBN (On Demand): 979-8-3315-4991-6.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/QPAIN69676.2026.11545738" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2291,6 +2639,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                                2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN),  16-18 April 2026, Chittagong, Bangladesh. IEEE. First Online: 11 June 2026. Electronic ISBN: 979-8-3315-4990-9, Print ISBN (On Demand): 979-8-3315-4991-6.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/QPAIN69676.2026.11545801" target="_blank" class="publication-link doi-badge">
@@ -2316,6 +2667,9 @@
                             <i class="fas fa-calendar-alt"></i>
                                2025 IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON),  29-30 November 2025, Dhaka, Bangladesh. IEEE. First Online: 08 May 2026, pp 463 - 468. Electronic ISBN: 979-8-3315-6105-5, Print ISBN (On Demand): 979-8-3315-6106-2. Electronic ISSN: 2474-9656, Print on Demand(PoD) ISSN: 2474-9648.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/BECITHCON69222.2025.11504299" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2338,6 +2692,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                               2025 28th International Conference on Computer and Information Technology (ICCIT),  19-21 December 2025, Cox's Bazar, Bangladesh. IEEE. First Online: 06 May 2026, pp 4082 - 4087. Electronic ISBN:979-8-3315-7867-1, Print ISBN (On Demand):979-8-3315-7868-8. Electronic ISSN: 2474-9656, Print on Demand(PoD) ISSN: 2474-9648.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCIT68739.2025.11491118" target="_blank" class="publication-link doi-badge">
@@ -2362,6 +2719,9 @@
                             <i class="fas fa-calendar-alt"></i>
                               2025 28th International Conference on Computer and Information Technology (ICCIT),  19-21 December 2025, Cox's Bazar, Bangladesh. IEEE. First Online: 06 May 2026, pp 3565 - 3570. Electronic ISBN:979-8-3315-7867-1, Print ISBN (On Demand):979-8-3315-7868-8. Electronic ISSN: 2474-9656, Print on Demand(PoD) ISSN: 2474-9648.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCIT68739.2025.11490503" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2384,6 +2744,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                               2025 28th International Conference on Computer and Information Technology (ICCIT),  19-21 December 2025, Cox's Bazar, Bangladesh. IEEE. First Online: 06 May 2026, pp 2587 - 2592. Electronic ISBN:979-8-3315-7867-1, Print ISBN (On Demand):979-8-3315-7868-8. Electronic ISSN: 2474-9656, Print on Demand(PoD) ISSN: 2474-9648.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCIT68739.2025.11491769" target="_blank" class="publication-link doi-badge">
@@ -2408,6 +2771,10 @@
                             <i class="fas fa-calendar-alt"></i>
                              4th International Conference on Trends in Electronics and Health Informatics (TEHI 2024),  28-29 December 2024, Jaipur, Rajsthan, India. Part of the book series: Lecture Notes in Networks and Systems ((LNNS,volume 1784)). First Online: 01 April 2026, pp 39–52. Springer, Singapore. Electronic ISBN:978-981-95-6013-4, Print ISBN:978-981-95-6012-7
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-95-6013-4_3" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2429,6 +2796,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                              4th International Conference on Trends in Electronics and Health Informatics (TEHI 2024),  28-29 December 2024, Jaipur, Rajsthan, India. Part of the book series: Lecture Notes in Networks and Systems ((LNNS,volume 1784)). First Online: 01 April 2026, pp 165–178. Springer, Singapore. Electronic ISBN:978-981-95-6013-4, Print ISBN:978-981-95-6012-7
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-95-6013-4_12" target="_blank" class="publication-link doi-badge">
@@ -2452,6 +2823,10 @@
                             <i class="fas fa-calendar-alt"></i>
                              4th International Conference on Trends in Electronics and Health Informatics (TEHI 2024),  28-29 December 2024, Jaipur, Rajsthan, India. Part of the book series: Lecture Notes in Networks and Systems ((LNNS,volume 1784)). First Online: 01 April 2026, pp 151–164. Springer, Singapore. Electronic ISBN:978-981-95-6013-4, Print ISBN:978-981-95-6012-7
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-95-6013-4_11" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2473,6 +2848,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                              2026 5th International Conference on Electrical, Computer & Telecommunication Engineering (ICECTE),  29-31 January 2026, Rajshahi, Bangladesh. Published by IEEE. Electronic ISBN:979-8-3315-6135-2, Print on Demand(PoD) ISBN:979-8-3315-6136-9
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICECTE69292.2026.11429453" target="_blank" class="publication-link doi-badge">
@@ -2496,6 +2874,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS), 23-24 October 2025, Kushtia, Bangladesh. Published by IEEE. Electronic ISBN:979-8-3315-5525-2, Print on Demand(PoD) ISBN:979-8-3315-5526-9
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/COMPAS67506.2025.11381825" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2517,6 +2898,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             2025 IEEE 9th International Conference on Software Engineering & Computer Systems (ICSECS), 15-16 October 2025, Pekan, Pahang, Malaysia. Published by IEEE. Electronic ISBN:979-8-3315-4441-6, Print on Demand(PoD) ISBN:979-8-3315-4442-3
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICSECS65227.2025.11279229" target="_blank" class="publication-link doi-badge">
@@ -2540,6 +2924,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 IEEE 9th International Conference on Software Engineering & Computer Systems (ICSECS), 15-16 October 2025, Pekan, Pahang, Malaysia. Published by IEEE. Electronic ISBN:979-8-3315-4441-6, Print on Demand(PoD) ISBN:979-8-3315-4442-3
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICSECS65227.2025.11279233" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2562,6 +2949,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 Multimedia University Engineering Conference (MECON), 21-23 July 2025, Cyberjaya, Malaysia. Published by IEEE. Electronic ISBN:979-8-3315-5549-8, Print on Demand(PoD) ISBN:979-8-3315-5550-4.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/MECON67253.2025.11277043" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2583,6 +2973,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             2025 Multimedia University Engineering Conference (MECON), 21-23 July 2025, Cyberjaya, Malaysia. Published by IEEE. Electronic ISBN:979-8-3315-5549-8, Print on Demand(PoD) ISBN:979-8-3315-5550-4.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/MECON67253.2025.11276901" target="_blank" class="publication-link doi-badge">
@@ -2607,6 +3000,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 Annual International Conference on Data Science, Machine Learning and Blockchain Technology (AICDMB). 27-28 June 2025, MYSURU, India. Published by IEEEE. Electronic ISBN:979-8-3315-4216-0, Print on Demand(PoD) ISBN:979-8-3315-4217-7.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/AICDMB64359.2025.11277477" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2629,6 +3025,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             2025 Annual International Conference on Data Science, Machine Learning and Blockchain Technology (AICDMB). 27-28 June 2025, MYSURU, India. Published by IEEEE. Electronic ISBN:979-8-3315-4216-0, Print on Demand(PoD) ISBN:979-8-3315-4217-7.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/AICDMB64359.2025.11277879" target="_blank" class="publication-link doi-badge">
@@ -2654,6 +3053,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 International Joint Conference on Neural Networks (IJCNN). 30 June 2025 - 05 July 2025, Rome, Italy. Published by IEEEE. Electronic ISBN:979-8-3315-1042-8, Print on Demand(PoD) ISBN:979-8-3315-1043-5. Electronic ISSN: 2161-4407, Print on Demand(PoD) ISSN: 2161-4393.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/IJCNN64981.2025.11227722" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2676,6 +3078,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 International Joint Conference on Neural Networks (IJCNN). 30 June 2025 - 05 July 2025, Rome, Italy. Published by IEEEE. Electronic ISBN:979-8-3315-1042-8, Print on Demand(PoD) ISBN:979-8-3315-1043-5. Electronic ISSN: 2161-4407, Print on Demand(PoD) ISSN: 2161-4393.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/IJCNN64981.2025.11228086" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2697,6 +3102,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Applied Intelligence and Informatics (AII 2024), 18-20 December,  London, United Kingdom.  Communications in Computer and Information Science ((CCIS,volume 2607)), Springer, Cham, pp 387–401. Print ISBN: 978-3-032-04656-7, Online ISBN: 978-3-032-04657-4.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-032-04657-4_26" target="_blank" class="publication-link doi-badge">
@@ -2725,6 +3134,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Applied Intelligence and Informatics (AII 2024), 18-20 December,  London, United Kingdom.  Communications in Computer and Information Science ((CCIS,volume 2607)), Springer, Cham, pp 430–444. Print ISBN: 978-3-032-04656-7, Online ISBN: 978-3-032-04657-4.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-032-04657-4_29" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2752,6 +3165,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             Imperial College, London, United Kingdom, on April 3–5, 2024 Applications of Artificial Intelligence and Data Science. AAIDS 2024. Communications in Computer and Information Science, vol 2601. Springer, Cham. Page: 304–317, Print ISBN: 978-3-031-98497-6, Online ISBN: 978-3-031-98498-3
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-031-98498-3_23" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2778,6 +3195,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             21st International Conference on Artificial Intelligence Applications and Innovations. 26 – 29 June, 2025. Cyprus University of Technology, Limassol, Cyprus. IFIP Advances in Information and Communication Technology, vol 758. Springer, Cham. Page 196-212. Print ISBN: 978-3-031-96234-9. Online ISBN: 978-3-031-96235-6.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-031-96235-6_15" target="_blank" class="publication-link doi-badge">
@@ -2807,6 +3228,11 @@
                             <i class="fas fa-calendar-alt"></i>
                             Neural Information Processing. ICONIP 2024, 2-6 December, Auckland, New Zealand. Lecture Notes in Computer Science, vol 15296. Springer, Singapore. Page 303-318. Print ISBN: 978-981-96-6605-8. Online ISBN: 978-981-96-6606-5.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-96-6606-5_21" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2834,6 +3260,11 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Neural Information Processing. ICONIP 2024, 2-6 December, Auckland, New Zealand. Lecture Notes in Computer Science, vol 15286. Springer, Singapore. Page 103-118. Print ISBN: 978-981-96-6575-4. Online ISBN: 978-981-96-6576-1.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-96-6576-1_8" target="_blank" class="publication-link doi-badge">
@@ -2863,6 +3294,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2024: 3rd International Conference on Computing Advancements. Dhaka Bangladesh. October 17 - 18, 2024. ISBN: 979-8-4007-1382-8. Pages 693 - 698. Publisher: Association for Computing Machinery, New York, NY, United States.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3723178.3723269" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2885,6 +3319,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2024: 3rd International Conference on Computing Advancements. Dhaka Bangladesh. October 17 - 18, 2024. ISBN: 979-8-4007-1382-8. Pages 22 - 29. Publisher: Association for Computing Machinery, New York, NY, United States.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3723178.3723182" target="_blank" class="publication-link doi-badge">
@@ -2909,6 +3346,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI). 06-08 March 2025, Gwalior, India. Electronic ISBN:979-8-3315-2169-1, Print on Demand(PoD) ISBN:979-8-3315-2170-7
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/IATMSI64286.2025.10984927" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2931,6 +3371,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             2025 IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI). 06-08 March 2025, Gwalior, India. Electronic ISBN:979-8-3315-2169-1, Print on Demand(PoD) ISBN:979-8-3315-2170-7
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/IATMSI64286.2025.10984687" target="_blank" class="publication-link doi-badge">
@@ -2955,6 +3398,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 5th Asia Conference on Information Engineering (ACIE). 10-12 January 2025, Phuket, Thailand. Electronic ISBN:979-8-3315-2840-9, Print on Demand(PoD) ISBN:979-8-3315-2841-6
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ACIE64499.2025.00015" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -2977,6 +3423,11 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             The 17th International Conference on Brain Informatics (BI 2024), December 13-15, 2024, Bangkok, Thailand. Lecture Notes in Computer Science, vol 15541. Springer, Cham. Print ISBN 978-981-96-3293-0, Online ISBN 978-981-96-3294-7.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-96-3294-7_26" target="_blank" class="publication-link doi-badge">
@@ -3006,6 +3457,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2024 IEEE 13th International Conference on Engineering Education (ICEED). 19-20 November 2024, Kanazawa, Japan. Electronic ISBN:979-8-3503-6741-6, Print on Demand(PoD) ISBN:979-8-3503-6742-3
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICEED62316.2024.10923827" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3029,6 +3483,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2025 4th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST). 11-12 January 2025, Dhaka, Bangladesh. Electronic ISBN:979-8-3315-3095-2, Print ISBN:979-8-3315-3093-8, USB ISBN:979-8-3315-3094-5, Print on Demand(PoD) ISBN:979-8-3315-3096-9
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICREST63960.2025.10914369" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3051,6 +3508,11 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             12th International Conference, BDA 2024, Hyderabad, India, December 17–20, 2024. Lecture Notes in Computer Science, vol 15526. Springer, Cham. Print ISBN 978-3-031-81820-2, Online ISBN 978-3-031-81821-9. Pages 165-182
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-031-81821-9_10" target="_blank" class="publication-link doi-badge">
@@ -3080,6 +3542,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2024 Asian Conference on Communication and Networks (ASIANComNet). 24-27 October 2024, Bangkok, Thailand. Electronic ISBN:979-8-3503-6700-3, Print on Demand(PoD) ISBN:979-8-3503-6722-5
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ASIANComNet63184.2024.10811091" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3103,6 +3568,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2024 IEEE International Conference on Computing, Applications and Systems (COMPAS). 25-26 September 2024, Cox's Bazar, Bangladesh. Electronic ISBN:979-8-3315-2976-5, Print on Demand(PoD) ISBN:979-8-3315-2977-2
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/COMPAS60761.2024.10796641" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3125,6 +3593,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Proceedings of Trends in Electronics and Health Informatics. TEHI 2023. December 20-21, 2023, Jahangir Nagar University, Savar, Dhaka, Bangladesh. Lecture Notes in Networks and Systems, vol 1034. Springer, Singapore. Print ISBN: 978-981-97-3936-3, Online ISBN: 978-981-97-3937-0
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-97-3937-0_18" target="_blank" class="publication-link doi-badge">
@@ -3154,6 +3626,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2024 IEEE 9th International Conference for Convergence in Technology (I2CT), 05-07 April 2024, Pune, India. IEEE. Electronic ISBN:979-8-3503-9447-4, Print ISBN:979-8-3503-9445-0
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/I2CT61223.2024.10543706" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3176,6 +3651,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             ISGTA 2023 : The International Symposium on Green Technologies and Applications, Dec 27- Dec 29, 2023, Casablanca, Morocco. Elsevier.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1016/j.procs.2024.05.002" target="_blank" class="publication-link doi-badge">
@@ -3205,6 +3684,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             TENCON 2023 - 2023 IEEE Region 10 Conference (TENCON), 31 October 2023 - 03 November 2023, Chiang Mai, Thailand. IEEE.
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/TENCON58879.2023.10322490" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3227,6 +3709,11 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             34th Database and Expert Systems Applications. DEXA 2023, 28-30 August 2023, Penang, Malaysia. Lecture Notes in Computer Science, vol 14147. Springer, Cham.
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-3-031-39821-6_16" target="_blank" class="publication-link doi-badge">
@@ -3256,6 +3743,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             IEEE EUROCON 2023 - 20th International Conference on Smart Technologies, 06-08 July 2023, Torino, Italy
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/EUROCON56442.2023.10199075" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3279,6 +3769,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2023 4th International Conference for Emerging Technology (INCET), 26-28 May 2023, Belgaum, India
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/INCET57972.2023.10169997" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3301,6 +3794,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Proceedings of the Fourth International Conference on Trends in Computational and Cognitive Engineering, TCCE 2022, 18-19 December 2022, Mawlana Bhashani Science and Technology University, Tangail, Bangladesh
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-chapter"><i class="fas fa-book-open"></i> Book Chapter</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1007/978-981-19-9483-8_17" target="_blank" class="publication-link doi-badge">
@@ -3330,6 +3827,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2023 IEEE 8th International Conference for Convergence in Technology (I2CT), 07-09 April 2023, Lonavla, India
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/I2CT57861.2023.10126364" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3353,6 +3853,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2022 25th International Conference on Computer and Information Technology (ICCIT), 17-19 December 2022, Cox's Bazar, Bangladesh
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCIT57492.2022.10055100" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3375,6 +3878,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2022: Proceedings of the 2nd International Conference on Computing Advancements, March 2022
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3542954.3542985" target="_blank" class="publication-link doi-badge">
@@ -3404,6 +3910,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2022: Proceedings of the 2nd International Conference on Computing Advancements, March 2022
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3542954.3543026" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3432,6 +3941,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2022 3rd International Conference for Emerging Technology (INCET), 27-29 May, 2022, Belgaum, India
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/INCET54531.2022.9824032" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3454,6 +3966,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             2021 3rd International Conference on Sustainable Technologies for Industry 4.0 (STI), 18-19 Dec, 2021, Dhaka, Bangladesh
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/STI53101.2021.9732588" target="_blank" class="publication-link doi-badge">
@@ -3478,6 +3993,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2021 International Conference on Software Engineering & Computer Systems and 4th International Conference on Computational Science and Information Management (ICSECS-ICOCSIM), 24-26 Aug. 2021, Pekan, Malaysia
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICSECS52883.2021.00121" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3501,6 +4019,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             2021 International Congress of Advanced Technology and Engineering (ICOTEN), 4-5 July 2021, Taiz, Yemen
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICOTEN52080.2021.9493549" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3523,6 +4044,10 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             Journal of Physics: Conference Series, Volume 1529, The 2nd Joint International Conference on Emerging Computing Technology and Sports (JICETS) 2019 25-27 November 2019, Bandung, Indonesia
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1088/1742-6596/1529/5/052023" target="_blank" class="publication-link doi-badge">
@@ -3552,6 +4077,10 @@
                             <i class="fas fa-calendar-alt"></i>
                             The 6th International Conference on Software Engineering & Computer Systems 25-27 September 2019, Pahang, Malaysia
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                            <span class="publication-tag tag-wos"><i class="fas fa-globe"></i> Web of Science</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1088/1757-899X/769/1/012008" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3579,6 +4108,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2020: Proceedings of the International Conference on Computing Advancements, January 2020
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3377049.3377134" target="_blank" class="publication-link doi-badge">
@@ -3608,6 +4140,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             ICCA 2020: Proceedings of the International Conference on Computing Advancements, January 2020
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1145/3377049.3377132" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3636,6 +4171,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             Humanitarian Technology Conference (R10-HTC), 2017 IEEE Region 10, 2017, Dhaka, Bangladesh
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/R10-HTC.2017.8288950" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3658,6 +4196,9 @@
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
                             International Conference on Control, Automation, Robotics & Vision (ICARCV), 2014, Singapore
+                        </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
                         </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICARCV.2014.7064322" target="_blank" class="publication-link doi-badge">
@@ -3682,6 +4223,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             International Conference on Computing Technology and Information Management (ICCTIM), 2015, Universiti Tun Hussein Onn, Malaysia
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCTIM.2015.7224605" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3705,6 +4249,9 @@
                             <i class="fas fa-calendar-alt"></i>
                             International Conference on Computing Technology and Information Management (ICCTIM), 2015, Universiti Tun Hussein Onn, Malaysia
                         </div>
+                        <div class="publication-tags">
+                            <span class="publication-tag tag-scopus"><i class="fas fa-check-circle"></i> Scopus</span>
+                        </div>
                         <div class="publication-links">
                             <a href="https://doi.org/10.1109/ICCTIM.2015.7224604" target="_blank" class="publication-link doi-badge">
                                 <i class="fas fa-external-link-alt"></i>
@@ -3718,6 +4265,83 @@
                         <details class="publication-abstract">
                             <summary><i class="fas fa-align-left"></i> Abstract</summary>
                             <p class="publication-abstract-text">This Automated object tracking and recognition system is very essential in terms of surveillance system and many more applications. Nevertheless correctness of these applications still remains the prior challenge. In this paper a simple procedure is proposed to develop a system that monitors a video and detect the objects that are moving and then recognize the objects comparing with our proposed method. Which is primarily targeted to stop stealing of vehicles from parking lot. This particular method can be further extended for many other applications. We use optical flow to detect moving objects and construct a data model of that particular object from different viewpoints. Applying VAIT on those certain regions that has got optical flow we try to figure out the matched object from our data models. Which boosts the performance and reduces the computation significantly. A moving vehicle can be in different angle at a given time. The tangible challenge for this paper is to recognition those objects.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Preprints Section -->
+                <section id="preprints" class="content-section loading">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-signature section-icon"></i>
+                        Preprints
+                    </h2>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">The Cost of Nonlinearity in Fault-Tolerant Quantum Neural Networks</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Mejbah Ahammad, Tashin Islam, Md. Saef Ullah Miah, and M. Mostafizur Rahman</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               arXiv preprint arXiv:2612.14542 [cs.ET], submitted 9 December 2026.
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.48550/arXiv.2612.14542" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://arxiv.org/abs/2612.14542" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Running a neural network coherently, as the oracle of Grover search or amplitude estimation, requires every activation to be a reversible Clifford+<i>T</i> circuit. We ask how much of the cost of coherent inference the nonlinearity takes, and answer with verified circuits. A precision-adaptive compiler chooses, for a target error, the cheapest circuit in its search space among hard activations, two dyadic piecewise-linear families (adder-free DPWL-0 and the new slope-multiplexed DPWL-SM), a table-plus-multiplier circuit and measurement-cleaned lookup tables; a symbolic simulator proves every circuit correct for all inputs and all mid-circuit measurement outcomes. At 16-bit input a sigmoid costs 19&ndash;27 Toffolis at loose tolerances and 47&ndash;113 at moderate ones, 4.5&ndash;14&times; fewer than a SELECT-SWAP table. On 20 benchmark datasets with cross-validation, every smooth-activation circuit is equivalent to floating point within &plusmn;0.25 percentage points. Costed end to end, compiled activations take a median 1.5% of all Toffolis in multilayer perceptrons (3.0% once the linear layers are built with tight adders), about 1% in convolutional networks, where tables take 16&ndash;75%, 0.25% in a sigmoid-attention transformer, 3% as a full softmax, and 0.31% in a CNN trained on CIFAR-10. Against the strongest table this saves 1.18&ndash;1.28&times; on the whole network. Once activations are compiled, the cost of coherent inference lies in the linear layers and in products of quantum registers, not in the nonlinearity. Building 19 networks gate by gate with an independent open builder, verified on their full test sets, shows how much of that cost can go: tight adders need 2.0&times; fewer Toffolis and 26% fewer qubits than our compiler's circuits, and sharing sub-sums across the neurons of a layer, with no change to any weight, saves a further 1.34&times; for 43% more qubits.</p>
+                        </details>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">BoviShift: A Six-Year Multi-Attribute Audit of Visual Cattle Phenotyping Across Animals and Time</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Mobasshir Bhuiya Shagor, Nilambar Halder Tonmoy, and Md Saef Ullah Miah</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               arXiv preprint arXiv:2611.14476 [cs.CV], submitted 10 November 2026.
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.48550/arXiv.2611.14476" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://arxiv.org/abs/2611.14476" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Computer vision offers a scalable, non-contact means of estimating livestock traits, but correlated images and video frames make reliable evaluation difficult. Image-random splitting can place views of the same animal in both training and test sets, while deployment further requires transfer to animals captured in future years. We introduce BoviShift, a corpus reconstructed from six consecutive annual cohorts of an operational cattle marketplace collected from 2021 to 2026. It contains 2,657 cattle, 10,610 still images, and 2,566 walk-around videos across nine recorded breed categories. We evaluate three splitting strategies through four configurations: image-random and pooled cattle-disjoint splits over the same development cohorts, followed by separate future-2025 and locked future-2026 evaluations. Using a fixed ResNet-50 multi-task baseline, we assess weight, age, height, breed, and coat color. Differences between image-random and cattle-disjoint splitting are task-dependent rather than a universal leakage penalty. Future-cohort behavior is also attribute- and cohort-specific: breed declines relative to pooled evaluation; mean weight and age performance fails to beat constant baselines in 2025; height remains above baseline; and color transfers well to 2025 but degrades in 2026. Multi-task training improves all five point estimates in a single-seed ablation, still-view aggregation helps selectively, and zero-shot video-frame aggregation exposes a still-to-video domain gap. To our knowledge, BoviShift is the longest-spanning cattle-vision resource combining consecutive annual cohorts with physical and visual attributes.</p>
+                        </details>
+                    </div>
+
+                    <div class="publication-card">
+                        <h3 class="publication-title">DORI: A Distributed Observation and Reconciliation Interface for Resilient Multi-Source Event Synchronization in Cloud-Native Systems</h3>
+                        <div class="publication-authors"><i class="fas fa-user-edit"></i> Md Ariful Islam, Sampad Sikder, Dipanjal Maitra, Md Antonin Islam, Ashabul Yamin Raad, Md Saef Ullah Miah, and Md. Muhidul Islam Khan</div>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                               Research Square preprint, posted 16 September 2026.
+                        </div>
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.21203/rs.3.rs-10608420/v1" target="_blank" class="publication-link doi-badge">
+                                <i class="fas fa-external-link-alt"></i>
+                                DOI
+                            </a>
+                            <a href="https://www.researchsquare.com/article/rs-10608420/v1" target="_blank" class="publication-link">
+                                <i class="fas fa-file-alt"></i>
+                                Paper
+                            </a>
+                        </div>
+                        <details class="publication-abstract">
+                            <summary><i class="fas fa-align-left"></i> Abstract</summary>
+                            <p class="publication-abstract-text">Hybrid decentralized applications (dApps) use cloud-native microservices as off-chain services to observe blockchain events through heterogeneous providers. Such observations may be delayed, duplicated, reordered, mutually inconsistent, or invalidated by chain reorganizations; treating them as authoritative can disrupt dependable processing across downstream cloud-native microservices. This paper presents DORI, a Distributed Observation and Reconciliation Interface that applies resilience-by-design principles to multi-source event synchronization within cloud-native microservice environments. For fault tolerance, DORI assigns each log occurrence a provider-independent EventKey, records source-specific evidence digests, detects disagreement, and admits events only after reconciliation, event-contract validation, canonicality verification, and chain-specific finality. Admitted events are atomically written as versioned FINAL envelopes to a durable outbox, with durable queues supporting recovery; invalidation produces higher-version COMP envelopes sharing the EventKey, enabling idempotent correction. EventKey-based lineage links observation, admission, publication, and consumption for privacy-aware cross-service observability. A containerized prototype integrating Ethereum Sepolia, Alchemy, The Graph, RabbitMQ, and instrumented off-chain microservices characterizes the observation and delivery path. To isolate provider-path behavior from third-party rate limiting, source-observation tests used a quota-safe load of 15 concurrent virtual clients. Alchemy achieved a lower mean response time (0.146 s), whereas The Graph provided slightly higher throughput (3.62 requests/s); downstream synchronization reached 97.1% at the largest evaluated workload of 1,800 transactions. These results expose the latency&ndash;coverage trade-off of heterogeneous observers and provide bounded evidence of coordinated, auditable event propagation. DORI provides an abstraction for operational resilience that determines when blockchain observations may safely drive off-chain actions and how decisions are corrected.</p>
                         </details>
                     </div>
                 </section>
