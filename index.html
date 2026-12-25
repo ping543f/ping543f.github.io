@@ -23,7 +23,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -53,6 +53,7 @@
             --scopus-color: #c2410c;
             --wos-color: #6d28d9;
             --chapter-color: #047857;
+            --nav-active-color: #2563eb;
             --border-radius: 12px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -68,6 +69,7 @@
             --scopus-color: #fb923c;
             --wos-color: #c4b5fd;
             --chapter-color: #6ee7b7;
+            --nav-active-color: #60a5fa;
         }
         
         * {
@@ -123,6 +125,10 @@
         
         .navbar-nav .nav-link:hover {
             color: var(--primary-color);
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: var(--nav-active-color);
         }
         
         .navbar-nav .nav-link::after {
@@ -228,6 +234,7 @@
         
         .social-links {
             display: flex;
+            flex-wrap: wrap;
             gap: 1rem;
             margin-bottom: 2rem;
         }
@@ -983,9 +990,181 @@
                 opacity: 1;
             }
         }
+
+        /* Hacker Theme */
+        [data-theme="hacker"] {
+            --primary-color: #00ff66;
+            --secondary-color: #39d98a;
+            --accent-color: #00e5c0;
+            --text-primary: #c8ffd9;
+            --text-secondary: #7fdc9c;
+            --text-muted: #58a873;
+            --bg-primary: #030a05;
+            --bg-secondary: #07140b;
+            --bg-tertiary: #0c2013;
+            --border-color: #17502c;
+            --shadow-sm: 0 0 6px rgb(0 255 102 / 0.08);
+            --shadow-md: 0 0 14px rgb(0 255 102 / 0.22);
+            --shadow-lg: 0 0 22px rgb(0 255 102 / 0.3);
+            --shadow-xl: 0 0 32px rgb(0 255 102 / 0.42);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            --scopus-color: #ffb000;
+            --wos-color: #5ee7ff;
+            --chapter-color: #00ff66;
+            --nav-active-color: #4da3ff;
+            --border-radius: 2px;
+            --hacker-font: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace;
+            --bs-link-color-rgb: 0, 255, 102;
+            --bs-link-hover-color-rgb: 0, 229, 192;
+            color-scheme: dark;
+            font-family: var(--hacker-font);
+        }
+
+        /* Falling code, drawn behind the page */
+        .matrix-rain {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        [data-theme="hacker"] .matrix-rain {
+            display: block;
+        }
+
+        /* CRT scanlines */
+        [data-theme="hacker"]::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+        }
+
+        [data-theme="hacker"] ::selection {
+            background: var(--primary-color);
+            color: #001a0a;
+        }
+
+        [data-theme="hacker"] :is(.navbar-brand, .hero-text h1, .section-title, .publication-title, .sidebar-title) {
+            font-family: var(--hacker-font);
+        }
+
+        [data-theme="hacker"] .navbar-nav .nav-link {
+            font-size: 0.85rem;
+            margin: 0 0.15rem;
+        }
+
+        [data-theme="hacker"] .navbar-brand::before {
+            content: 'root@';
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 992px) and (max-width: 1199px) {
+            [data-theme="hacker"] .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            [data-theme="hacker"] .navbar-brand::before {
+                content: none;
+            }
+
+            [data-theme="hacker"] .navbar-nav .nav-link {
+                font-size: 0.78rem;
+                margin: 0;
+            }
+        }
+
+        [data-theme="hacker"] .navbar-toggler {
+            border-color: var(--border-color);
+        }
+
+        [data-theme="hacker"] .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        [data-theme="hacker"] .hero {
+            background: linear-gradient(180deg, rgb(3 10 5 / 0.6), rgb(3 10 5 / 0.8));
+        }
+
+        [data-theme="hacker"] .hero-text h1 {
+            font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+            background: none;
+            color: var(--primary-color);
+            -webkit-text-fill-color: currentColor;
+            text-shadow: 0 0 12px rgb(0 255 102 / 0.55);
+        }
+
+        [data-theme="hacker"] .hero-text h1::after {
+            content: '_';
+            animation: cursorBlink 1.1s steps(1) infinite;
+        }
+
+        @keyframes cursorBlink {
+            50% { opacity: 0; }
+        }
+
+        [data-theme="hacker"] :is(.content-section, .sidebar-section) {
+            background: rgb(3 10 5 / 0.9);
+        }
+
+        [data-theme="hacker"] .section-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgb(0 255 102 / 0.4);
+        }
+
+        [data-theme="hacker"] .section-title::before {
+            content: '$';
+            width: auto;
+            height: auto;
+            background: none;
+            color: var(--text-muted);
+        }
+
+        [data-theme="hacker"] .publication-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        [data-theme="hacker"] :is(.publication-link, .publication-tag, .publication-abstract summary, .research-tag, .resource-box, .resource-thumb, .social-link) {
+            border-radius: 2px;
+        }
+
+        /* Bright green needs dark text on top of it */
+        [data-theme="hacker"] :is(.publication-link, .research-tag, .social-link:hover, .contact-item:hover, .skill-item:hover, .publication-abstract summary:hover, .publication-abstract[open] summary) {
+            color: #001a0a;
+        }
+
+        [data-theme="hacker"] :is(a, button, summary):focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle[aria-pressed="true"] {
+            color: var(--primary-color);
+            background: var(--bg-tertiary);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-theme="hacker"] .hero-text h1::after {
+                animation: none;
+            }
+        }
     </style>
 </head>
-<body>
+<body data-theme="hacker">
+    <script>
+        // Apply a saved theme before anything is drawn, so the page does not flash the default first
+        document.body.setAttribute('data-theme', localStorage.getItem('theme') || 'hacker');
+    </script>
+    <canvas class="matrix-rain" id="matrixRain" aria-hidden="true"></canvas>
+
     <!-- Navigation -->
     <header class="header">
         <nav class="navbar navbar-expand-lg">
@@ -1029,6 +1208,9 @@
                     
                     <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
                         <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="theme-toggle" id="hackerToggle" type="button" title="Toggle hacker theme" aria-label="Toggle hacker theme" aria-pressed="false">
+                        <i class="fas fa-terminal"></i>
                     </button>
                 </div>
             </div>
@@ -4487,6 +4669,42 @@
                         Invited Talk / Workshop
                     </h2>
                     <div class="publication-card">
+                        <h3 class="publication-title">Data Types &amp; Machine Learning Models: A Comprehensive Guide to Choosing the Right Model for Every Data Type</h3>
+                        <div class="publication-meta">
+                            <i class="fas fa-calendar-alt"></i>
+                            Seminar delivered at the AIUB Auditorium, D Building, American International University-Bangladesh (AIUB) on 9th December 2026.
+                        </div>
+                        <p>Organizers: AIUB Research and Development Club (AIUBR&amp;DC), with the support of the Office of Student Affairs (OSA). Covered matching statistical, classical ML, deep learning, and foundation models to data types such as tabular, text, image, audio, video, time-series, and graph data, along with a step-by-step model selection framework and common mistakes such as data leakage and wrong validation strategies.</p>
+                        <p><strong>Event link:</strong> <a href="https://www.aiub.edu/seminar-on-data-types--machine-learning-models-a-comprehensive-guide-to-choosing-the-right-model-for-every-data-type" target="_blank">View on the AIUB website</a></p>
+                        <p><strong>Resources:</strong></p>
+                        <div class="resource-grid">
+                            <div class="resource-box">
+                                <a href="downloads_/Workshop_ML_models_Data_Type.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Workshop materials (slides PDF)</a>
+                            </div>
+                            <div class="resource-box">
+                                <a href="assets/ws/aiub/cover.webp" target="_blank"><i class="fas fa-image"></i> Event photos</a>
+                                <div class="resource-thumbs">
+                                    <a href="assets/ws/aiub/cover.webp" target="_blank"><img src="assets/ws/aiub/thumbs/cover.jpg" alt="AIUB seminar photo 1" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/1.webp" target="_blank"><img src="assets/ws/aiub/thumbs/1.jpg" alt="AIUB seminar photo 2" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/2.webp" target="_blank"><img src="assets/ws/aiub/thumbs/2.jpg" alt="AIUB seminar photo 3" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/3.webp" target="_blank"><img src="assets/ws/aiub/thumbs/3.jpg" alt="AIUB seminar photo 4" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/4.webp" target="_blank"><img src="assets/ws/aiub/thumbs/4.jpg" alt="AIUB seminar photo 5" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/6.webp" target="_blank"><img src="assets/ws/aiub/thumbs/6.jpg" alt="AIUB seminar photo 6" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/7.webp" target="_blank"><img src="assets/ws/aiub/thumbs/7.jpg" alt="AIUB seminar photo 7" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/8.webp" target="_blank"><img src="assets/ws/aiub/thumbs/8.jpg" alt="AIUB seminar photo 8" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/9.webp" target="_blank"><img src="assets/ws/aiub/thumbs/9.jpg" alt="AIUB seminar photo 9" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/10.webp" target="_blank"><img src="assets/ws/aiub/thumbs/10.jpg" alt="AIUB seminar photo 10" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/11.webp" target="_blank"><img src="assets/ws/aiub/thumbs/11.jpg" alt="AIUB seminar photo 11" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/12.webp" target="_blank"><img src="assets/ws/aiub/thumbs/12.jpg" alt="AIUB seminar photo 12" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/13.webp" target="_blank"><img src="assets/ws/aiub/thumbs/13.jpg" alt="AIUB seminar photo 13" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/14.webp" target="_blank"><img src="assets/ws/aiub/thumbs/14.jpg" alt="AIUB seminar photo 14" class="resource-thumb"></a>
+                                    <a href="assets/ws/aiub/15.webp" target="_blank"><img src="assets/ws/aiub/thumbs/15.jpg" alt="AIUB seminar photo 15" class="resource-thumb"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
                         <h3 class="publication-title">AI Deep Dive: Integrating Artificial Intelligence in Modern Maritime Defense</h3>
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
@@ -4592,8 +4810,9 @@
                         <h3 class="publication-title">First Steps in Research: Research Paper Writing for Beginners</h3>
                         <div class="publication-meta">
                             <i class="fas fa-calendar-alt"></i>
-                            Organized by AIUB Computer Club; 214 students participated (AIUB + international universities)
+                            Online workshop conducted via Microsoft Teams on 24th May 2024; around 190 people participated (AIUB + international universities)
                         </div>
+                        <p>Organizers: AIUB Computer Club (ACC)</p>
                         <p>This hands-on workshop covered:</p>
                         <ul>
                             <li>Selecting a research topic</li>
@@ -4601,9 +4820,14 @@
                             <li>Effective literature review</li>
                             <li>Research methodologies</li>
                             <li>Citation and referencing</li>
+                            <li>Writing a conference paper step by step, from research question to submission</li>
+                            <li>Finding literature with Google Scholar, IEEE Xplore, ACM Digital Library, and Research Rabbit</li>
+                            <li>Peer review, revision, and writing tools such as Elicit and Grammarly</li>
                         </ul>
+                        <p>The session also included a recap quiz, a guided activity where participants worked through each step of a conference paper, and a closing Q&amp;A.</p>
                         <p>Seeing active student engagement and early research confidence was highly rewarding. The attendees are now better equipped to contribute with well-crafted academic research papers.</p>
-                        <p><strong>Resources (placeholders)</strong>:</p>
+                        <p><strong>Event link:</strong> <a href="https://www.aiub.edu/workshop-titled-first-steps-in-research-research-paper-writing-for-beginners" target="_blank">View on the AIUB website</a></p>
+                        <p><strong>Resources:</strong></p>
                         <div class="resource-grid">
                             <div class="resource-box">
                                 <a href="assets/ws/acc/mats.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Slide deck (PDF)</a>
@@ -4825,28 +5049,104 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
+        // Theme selection: light, dark or hacker
         const body = document.body;
+        const themeToggle = document.getElementById('themeToggle');
         const themeIcon = themeToggle.querySelector('i');
+        const hackerToggle = document.getElementById('hackerToggle');
         
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        body.setAttribute('data-theme', savedTheme);
-        updateThemeIcon(savedTheme);
+        // Falling code background, only running while the hacker theme is on
+        const matrixRain = (() => {
+            const canvas = document.getElementById('matrixRain');
+            const ctx = canvas.getContext('2d');
+            const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>{}[]$#*+=';
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const size = 16;
+            const frameGap = 60;
+            let drops = [];
+            let frameId = null;
+            let lastFrame = 0;
+            
+            function drawStep() {
+                ctx.fillStyle = 'rgba(3, 10, 5, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#00ff66';
+                ctx.font = `${size}px monospace`;
+                drops.forEach((row, col) => {
+                    ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], col * size, row * size);
+                    const finished = row * size > canvas.height && Math.random() > 0.975;
+                    drops[col] = finished ? 0 : row + 1;
+                });
+            }
+            
+            function loop(time) {
+                if (time - lastFrame >= frameGap) {
+                    lastFrame = time;
+                    drawStep();
+                }
+                frameId = requestAnimationFrame(loop);
+            }
+            
+            function stop() {
+                cancelAnimationFrame(frameId);
+                frameId = null;
+            }
+            
+            function start() {
+                stop();
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const rows = Math.ceil(canvas.height / size);
+                drops = Array.from({ length: Math.ceil(canvas.width / size) }, () => Math.floor(Math.random() * rows));
+                // Fill the screen first; with reduced motion this stays as a still image
+                for (let i = 0; i < 40; i++) drawStep();
+                if (!reducedMotion.matches) frameId = requestAnimationFrame(loop);
+            }
+            
+            function restartIfActive() {
+                if (body.getAttribute('data-theme') === 'hacker') start();
+            }
+            
+            window.addEventListener('resize', () => {
+                // Ignore height-only changes from mobile address bars
+                if (canvas.width !== window.innerWidth || window.innerHeight > canvas.height) restartIfActive();
+            });
+            reducedMotion.addEventListener('change', restartIfActive);
+            
+            return { start, stop };
+        })();
+        
+        function applyTheme(theme) {
+            const isHacker = theme === 'hacker';
+            body.setAttribute('data-theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            hackerToggle.setAttribute('aria-pressed', String(isHacker));
+            if (isHacker) {
+                matrixRain.start();
+            } else {
+                matrixRain.stop();
+            }
+        }
+        
+        // Remember a theme the visitor picked
+        function chooseTheme(theme) {
+            localStorage.setItem('theme', theme);
+            if (theme !== 'hacker') localStorage.setItem('baseTheme', theme);
+            applyTheme(theme);
+        }
+        
+        // Start with the saved theme, or hacker by default (set at the top of the body)
+        applyTheme(body.getAttribute('data-theme'));
         
         themeToggle.addEventListener('click', () => {
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
+            chooseTheme(body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         });
         
-        function updateThemeIcon(theme) {
-            themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        }
+        // Turning the hacker theme off goes back to the last light or dark choice
+        hackerToggle.addEventListener('click', () => {
+            const isHacker = body.getAttribute('data-theme') === 'hacker';
+            chooseTheme(isHacker ? localStorage.getItem('baseTheme') || 'light' : 'hacker');
+        });
         
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
